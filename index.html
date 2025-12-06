@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save and Load User Notes</title>
+</head>
+<body>
+
+  <h2>Save and Load Notes</h2>
+
+  <!-- Text area for notes -->
+  <textarea id="noteArea" rows="6" cols="40" placeholder="Write your notes here..."></textarea>
+  <br><br>
+
+  <!-- Buttons -->
+  <button id="saveBtn">Save Notes</button>
+  <button id="loadBtn">Load Notes</button>
+  <button id="clearBtn">Clear Notes</button>
+
+  <script>
+    // Get references to DOM elements
+    const noteArea = document.getElementById("noteArea");
+    const saveBtn = document.getElementById("saveBtn");
+    const loadBtn = document.getElementById("loadBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    // ---- Page Load Logic ----
+    // When the page loads, check if notes exist in localStorage.
+    // If found, display them in the text area.
+    window.onload = function() {
+      const storedNotes = localStorage.getItem("userNotes");
+      if (storedNotes) {
+        noteArea.value = storedNotes;
+      }
+    };
+
+    // --- Save Notes ---
+    saveBtn.onclick = function () {
+      const notes = noteArea.value.trim(); // Remove unwanted spaces
+
+      // Validation: Make sure notes are not empty
+      if (notes === "") {
+        alert("Please write something before saving!");
+        return; 
+      }
+
+      // Save notes to localStorage
+      localStorage.setItem("userNotes", notes);
+      alert("Notes saved successfully!");
+    };
+
+    // --- Load Notes ---
+    loadBtn.onclick = function () {
+      const storedNotes = localStorage.getItem("userNotes");
+
+      if (storedNotes) {
+        noteArea.value = storedNotes; // Display saved notes
+      } else {
+        alert("No saved notes found!");
+      }
+    };
+
+    // --- Clear Notes ---
+    clearBtn.onclick = function () {
+      // Remove the stored notes from localStorage
+      localStorage.removeItem("userNotes");
+      noteArea.value = ""; // Clear the text area
+      alert("Notes cleared!");
+    };
+  </script>
+
+</body>
+</html>
